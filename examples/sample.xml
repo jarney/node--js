@@ -1,8 +1,17 @@
 <?xml version="1.0"?>
-<node-module xmlns="http://jarney.github.io/nodejs/schema">
-  <package id="valid-graph" description="Uncategorized" version="1"/>
-  <data-types>
-    <data-type id="variable"/>
-    <data-type id="wrong"/>
-  </data-types>
-</node-module>
+<interface xmlns="http://jarney.github.io/nodejs/schema">
+  
+  <import name="NameValuePair"/>
+  
+  <data-type name="NameValuePair">
+    <field name="key" type="integer"/>
+    <field name="value" type="string"/>
+    <field name="errno" type="custom"/>
+  </data-type>
+
+  <data-type name="DataMap">
+    <field name="map" key="key" key-type="string" value="NameValuePair"/>
+  </data-type>
+  
+</interface>
+

@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<interface xmlns="http://jarney.github.io/nodejs/schema">
+  
+  <data-type name="NameValuePair">
+    <field name="key"/>
+    <field name="value"/>
+  </data-type>
+  
+</interface>
+
