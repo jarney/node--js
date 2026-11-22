@@ -2,8 +2,15 @@
 <interface xmlns="http://jarney.github.io/nodejs/schema">
   
   <import name="NameValuePair"/>
-  
+
   <data-type name="NameValuePair">
+    <comment>
+      The name-value pair is something that we should take seriously as an object because of its flexibility
+      and the way it
+      can handle interesting
+      ideas and extra data
+      that we did not plan for.  This is some trash we left behind because it is too long.
+    </comment>
     <field name="key" type="integer"/>
     <field name="value" type="string"/>
     <field name="errno" type="custom"/>
