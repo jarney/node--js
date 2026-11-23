@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <interface xmlns="http://jarney.github.io/nodejs/schema">
   
-  <import name="NameValuePair"/>
+<!--  <import name="NameValuePair"/>-->
 
   <data-type name="NameValuePair">
     <comment>
@@ -17,12 +17,20 @@
     <field name="value" type="string">
       <comment>This is really short.</comment>
     </field>
-    <field name="errno" type="custom"/>
+    <field name="errno" type="enum">
+      <enum name="NONE" value="0">
+	<comment>No error has occurred</comment>
+      </enum>
+      <enum name="SOME" value="1"/>
+      <enum name="AMBIGUOUS" value="3"/>
+    </field>
   </data-type>
 
-  <data-type name="DataMap">
+  <!--
+      <data-type name="DataMap">
     <field name="map" key="key" key-type="string" value="NameValuePair"/>
   </data-type>
+  -->
   
 </interface>
 
