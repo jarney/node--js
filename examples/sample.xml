@@ -11,8 +11,12 @@
       ideas and extra data
       that we did not plan for.  This is some trash we left behind because it is too long.
     </comment>
-    <field name="key" type="integer"/>
-    <field name="value" type="string"/>
+    <field name="key" type="integer">
+      <comment>The key is the start of the value that lets us index it and that makes it super long and isn't useful for anything because it won't output.</comment>
+    </field>
+    <field name="value" type="string">
+      <comment>This is really short.</comment>
+    </field>
     <field name="errno" type="custom"/>
   </data-type>
 

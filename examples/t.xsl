@@ -30,6 +30,7 @@
   </xsl:template>
 
   <xsl:template match="int:field" mode="declare_members">
+    <!-- type mName -->
     <xsl:text>    </xsl:text>
     <xsl:call-template name="c_type">
       <xsl:with-param name="type" select="@type"/>
@@ -42,6 +43,13 @@
   </xsl:template>
 
   <xsl:template match="int:field" mode="declare_accessors">
+    <!-- /* ... */ -->
+    <xsl:call-template name="c_comment">
+      <xsl:with-param name="text" select="int:comment"/>
+      <xsl:with-param name="indent" select="4"/>
+    </xsl:call-template>
+    
+    <!-- type & getXXX(void) const; -->
     <xsl:text>    </xsl:text>
     <xsl:call-template name="c_type">
       <xsl:with-param name="type" select="@type"/>
@@ -52,6 +60,7 @@
     </xsl:call-template>
     <xsl:text>(void) const;&#xa;</xsl:text>
 
+    <!-- void setXXX(ttt pT); -->
     <xsl:text>    void </xsl:text>
     <xsl:call-template name="setterName">
       <xsl:with-param name="var" select="@name"/>
@@ -132,66 +141,132 @@
     </xsl:apply-templates>
   </xsl:template>
 
+  <xsl:template name="substring-before">
+    <xsl:param name="text" select="''"/>
+    <xsl:choose>
+      <xsl:when test="contains($text, ' ')">
+	<xsl:value-of select="substring-before($text, ' ')"/>
+      </xsl:when>
+      <xsl:otherwise>
+	<xsl:value-of select="$text"/>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:template>
+  
+  <xsl:template name="substring-after">
+    <xsl:param name="text" select="''"/>
+    <xsl:choose>
+      <xsl:when test="contains($text, ' ')">
+	<xsl:value-of select="substring-after($text, ' ')"/>
+      </xsl:when>
+      <xsl:otherwise>
+	<xsl:value-of select="''"/>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:template>
+  
   <!--
     - This is a c comment processor, but we need to handle
     - the leftover at the end when the beginning is finished.
     -->
-  <xsl:template name="c_style_comment">
-    <xsl:param name="beforetext"/>
-    <xsl:param name="aftertext"/>
-    <xsl:if test="string-length($aftertext) &gt; 0">
+  <xsl:template name="wrap_lines">
+    <xsl:param name="beforetext" select="''"/>
+    <xsl:param name="aftertext" select="''"/>
+    <xsl:param name="eachline" select="','"/>
     <xsl:choose>
       <xsl:when test="string-length($beforetext) &gt; 60">
-      <xsl:text> * </xsl:text>
-      <xsl:value-of select="normalize-space($beforetext)"/>
-      <xsl:text>&#xa;</xsl:text>
-      <xsl:choose>
-	<xsl:when test="string-length($aftertext) &gt; 60">
-	  <xsl:call-template name="c_style_comment">
-	    <xsl:with-param name="beforetext" select="''"/>
-	    <xsl:with-param name="aftertext" select="$aftertext"/>
-	  </xsl:call-template>
-	</xsl:when>
-	<xsl:otherwise>
-	  <xsl:text> * </xsl:text>
-	  <xsl:value-of select="normalize-space($aftertext)"/>
-	  <xsl:text>&#xa;</xsl:text>
-	</xsl:otherwise>
-      </xsl:choose>
+	<xsl:value-of select="$eachline"/>
+	<xsl:value-of select="normalize-space($beforetext)"/>
+	<xsl:text>&#xa;</xsl:text>
+	<xsl:choose>
+	  <xsl:when test="string-length($aftertext) &gt; 60">
+	    <xsl:call-template name="wrap_lines">
+	      <xsl:with-param name="beforetext" select="''"/>
+	      <xsl:with-param name="aftertext" select="$aftertext"/>
+	      <xsl:with-param name="eachline" select="$eachline"/>
+	    </xsl:call-template>
+	  </xsl:when>
+	  <xsl:otherwise>
+	    <xsl:value-of select="$eachline"/>
+	    <xsl:value-of select="normalize-space($aftertext)"/>
+	    <xsl:text>&#xa;</xsl:text>
+	  </xsl:otherwise>
+	</xsl:choose>
       </xsl:when>
       <xsl:otherwise>
-	<xsl:variable name="addbefore" select="substring-before($aftertext, ' ')"/>
+	<xsl:variable name="addbefore">
+	  <xsl:call-template name="substring-before">
+	    <xsl:with-param name="text" select="$aftertext"/>
+	  </xsl:call-template>
+	</xsl:variable>
 	<xsl:variable name="newbefore" select="concat($beforetext, concat(' ', $addbefore))"/>
 	<xsl:variable name="newafter" select="substring($aftertext, string-length($addbefore) + 2)"/>
-	<xsl:call-template name="c_style_comment">
-	  <xsl:with-param name="beforetext" select="$newbefore"/>
-	  <xsl:with-param name="aftertext" select="$newafter"/>
+	<xsl:choose>
+	  <xsl:when test="string-length($newafter) &gt; 1">
+	    <xsl:call-template name="wrap_lines">
+	      <xsl:with-param name="beforetext" select="$newbefore"/>
+	      <xsl:with-param name="aftertext" select="$newafter"/>
+	      <xsl:with-param name="eachline" select="$eachline"/>
+	    </xsl:call-template>
+	  </xsl:when>
+	  <xsl:otherwise>
+	    <xsl:value-of select="$newafter"/>
+	  </xsl:otherwise>
+	</xsl:choose>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:template>
+
+  <xsl:template name="indent">
+    <xsl:param name="indent" select="0"/>
+    <xsl:call-template name="indent-internal">
+      <xsl:with-param name="prefix" select="''"/>
+      <xsl:with-param name="indent" select="$indent"/>
+    </xsl:call-template>
+  </xsl:template>
+  
+  <xsl:template name="indent-internal">
+    <xsl:param name="prefix"/>
+    <xsl:param name="indent" select="0"/>
+    <xsl:choose>
+      <xsl:when test="$indent &lt;= 0">
+	<xsl:value-of select="$prefix"/>
+      </xsl:when>
+      <xsl:otherwise>
+	<xsl:call-template name="indent-internal">
+	  <xsl:with-param name="prefix" select="concat($prefix, ' ')"/>
+	  <xsl:with-param name="indent" select="$indent - 1"/>
 	</xsl:call-template>
       </xsl:otherwise>
     </xsl:choose>
-    </xsl:if>
   </xsl:template>
   
-  <xsl:template name="c_comment_block">
-    <xsl:param name="depth" select="0"/>
-    <xsl:param name="indent"/>
-    <xsl:param name="text"/>
-    <xsl:text> *</xsl:text>
-    <xsl:value-of select="$depth"/>
-    <xsl:value-of select="$indent"/>
-    <xsl:text>&#xa;</xsl:text>
-    <xsl:value-of select="substring($text, 1, 80)"/>
-    <xsl:text>&#xa;</xsl:text>
-    <xsl:value-of select="substring($text, 81)"/>
+  <xsl:template name="c_comment">
+    <xsl:param name="indent" select="0"/>
+    <xsl:param name="text" select="''"/>
+
+    <xsl:variable name="indenttxt">
+      <xsl:call-template name="indent">
+	<xsl:with-param name="indent" select="$indent"/>
+      </xsl:call-template>
+    </xsl:variable>
+
+    <xsl:value-of select="$indenttxt"/>
+    <xsl:text>/**&#xa;</xsl:text>
+    <xsl:call-template name="wrap_lines">
+      <xsl:with-param name="beforetext" select="''"/>
+      <xsl:with-param name="aftertext" select="normalize-space($text)"/>
+      <xsl:with-param name="eachline" select="concat($indenttxt, ' * ')"/>
+    </xsl:call-template>
+    <xsl:value-of select="$indenttxt"/>
+    <xsl:text> */&#xa;</xsl:text>
+
   </xsl:template>
   
   <xsl:template match="int:data-type" mode="declare">
-    <xsl:text>/**&#xa;</xsl:text>
-    <xsl:call-template name="c_style_comment">
-      <xsl:with-param name="beforetext" select="''"/>
-      <xsl:with-param name="aftertext" select="normalize-space(.)"/>
+    <xsl:call-template name="c_comment">
+      <xsl:with-param name="text" select="int:comment"/>
     </xsl:call-template>
-    <xsl:text> */&#xa;</xsl:text>
     <xsl:text>class </xsl:text>
     <xsl:call-template name="nameAsClass">
       <xsl:with-param name="var" select="@name"/>
