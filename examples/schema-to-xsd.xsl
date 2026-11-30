@@ -2,7 +2,7 @@
 <xsl:stylesheet version="1.0"
 	    xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
 	    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
-	    xmlns:codegen="http://jarney.github.io/nodejs/comment">
+	    xmlns:codegen="http://jarney.github.io/nodejs/schema">
   <xsl:output method="xml"
 	  indent="yes"
 	  encoding="UTF-8"
@@ -10,14 +10,12 @@
 	  />
 
   <xsl:template match="/">
-    <xsl:copy>
-      <xsl:apply-templates/>
-    </xsl:copy>
+    <xsl:for-each select="codegen:interface/codegen:import">
+      <xsl:element name="xsd:include">
+	<xsl:attribute name="name" select="@name"/>
+      </xsl:element>
+      <xsl:text>&#xa;</xsl:text>
+    </xsl:for-each>
   </xsl:template>
-  
-  <xsl:template match="@*|xsd:*">
-    <xsl:copy>
-      <xsl:apply-templates select="@*|xsd:*"/>
-    </xsl:copy>
-  </xsl:template>
+
 </xsl:stylesheet>

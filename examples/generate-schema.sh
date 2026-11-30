@@ -14,43 +14,29 @@ C_SOURCE_DIRECTORY=$5
 
 SCHEMA_OBJECTS="
     DataType
-    DataTypeList
-    Edge
-    EdgeList
-    Graph
-    GraphArgument
-    GraphArgumentList
-    GraphArgumentType
-    GraphList
-    GraphResult
-    GraphResultList
-    Import
-    Metadata
     MetadataWithNamespace
     MetadataWithoutNamespace
     NameValuePair
-    Node
-    NodeList
     NodeModule
-    NodeType
-    NodeTypeAllowPortOverride
-    NodeTypeList
-    NodeTypeType
-    NodeTypeVisibility
     Package
-    Port
-    PortConnectionPolicy
-    PortList
     Scope
+    Import
+    NodeType
+    Graph
+    Node
+    Edge
+    Port
+    GraphArgument
+    GraphResult
 "
 
 # Generate clean XSD for validation purposes.
-mkdir -p ${XSD_DIRECTORY}
-for schema_object in ${SCHEMA_OBJECTS} ; do
-    xsltproc ${STYLESHEET_DIRECTORY}/schema-to-xsd.xsl \
-	     ${SCHEMA_DIRECTORY}/${schema_object}.nodejs-schema \
-	     >${XSD_DIRECTORY}/${schema_object}.xsd
-done
+#mkdir -p ${XSD_DIRECTORY}
+#for schema_object in ${SCHEMA_OBJECTS} ; do
+#    xsltproc ${STYLESHEET_DIRECTORY}/schema-to-xsd.xsl \
+#	     ${SCHEMA_DIRECTORY}/${schema_object}.nodejs-schema \
+#	     >${XSD_DIRECTORY}/${schema_object}.xsd
+#done
 
 # Generate C++ header and class files.
 mkdir -p ${C_INCLUDE_DIRECTORY}
@@ -58,11 +44,11 @@ mkdir -p ${C_SOURCE_DIRECTORY}
 for schema_object in ${SCHEMA_OBJECTS} ; do
     echo ${C_INCLUDE_DIRECTORY}/${schema_object}.hpp
     
-    xsltproc ${STYLESHEET_DIRECTORY}/schema-to-hpp.xsl \
+    xsltproc --stringparam type "hpp" ${STYLESHEET_DIRECTORY}/t.xsl \
 	     ${SCHEMA_DIRECTORY}/${schema_object}.nodejs-schema \
 	     >${C_INCLUDE_DIRECTORY}/${schema_object}.hpp
     
-    xsltproc ${STYLESHEET_DIRECTORY}/schema-to-cpp.xsl \
+    xsltproc --stringparam type "cpp" ${STYLESHEET_DIRECTORY}/t.xsl \
 	     ${SCHEMA_DIRECTORY}/${schema_object}.nodejs-schema \
 	     >${C_SOURCE_DIRECTORY}/${schema_object}.cpp
 done

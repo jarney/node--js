@@ -1,21 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
-	    xmlns:node="http://jarney.github.io/nodejs/schema"
-	    xmlns:codegen="http://jarney.github.io/nodejs/comment"
-	    targetNamespace="http://jarney.github.io/nodejs/schema"
-	    elementFormDefault="qualified"
-	    attributeFormDefault="unqualified">
-
-  <codegen:include name="NodeList"/>
-  <codegen:include name="EdgeList"/>
-  <codegen:include name="Metadata"/>
+<interface xmlns="http://jarney.github.io/nodejs/schema">
+  <import name="Node"/>
+  <import name="Edge"/>
+  <import name="MetadataWithNamespace"/>
   
-  <xsd:complexType name="Graph">
-    <xsd:all>
-      <xsd:element name="nodes" type="node:NodeList"/>
-      <xsd:element name="edges" type="node:EdgeList"/>
-      <xsd:element name="metadata" type="node:Metadata" minOccurs="0"/>
-    </xsd:all>
-    <xsd:attribute name="id"/>
-  </xsd:complexType>
-</xsd:schema>
+  <data-type name="Graph">
+    <field name="nodes" type="list">
+      <value type="Node"/>
+    </field>
+    <field name="edges" type="list">
+      <value type="Edge"/>
+    </field>
+    <field name="metadata" type="MetadataWithNamespace"/>
+    <field name="id" type="string"/>
+  </data-type>
+</interface>

@@ -26,11 +26,11 @@
     </field>
   </data-type>
 
-  <!--
-      <data-type name="DataMap">
-    <field name="map" key="key" key-type="string" value="NameValuePair"/>
+  <data-type name="DataMap">
+    <field name="map" type="list">
+      <value type="NameValuePair"/>
+    </field>
   </data-type>
-  -->
   
 </interface>
 

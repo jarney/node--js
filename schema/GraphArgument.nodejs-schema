@@ -1,16 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
-	    xmlns:node="http://jarney.github.io/nodejs/schema"
-	    xmlns:codegen="http://jarney.github.io/nodejs/comment"
-	    targetNamespace="http://jarney.github.io/nodejs/schema"
-	    elementFormDefault="qualified"
-	    attributeFormDefault="unqualified">
-  
-  <codegen:include name="GraphArgumentType"/>
-  
-  <xsd:complexType name="GraphArgument">
-    <xsd:attribute name="id"/>
-    <xsd:attribute name="type" type="node:GraphArgumentType"/>
-    <xsd:attribute name="value"/>
-  </xsd:complexType>
-</xsd:schema>
+<interface xmlns="http://jarney.github.io/nodejs/schema">
+
+  <data-type name="GraphArgument">
+    <field name="id" type="string"/>
+    <field name="type" type="enum">
+      <enum value="0" name="Port"/>
+      <enum value="1" name="NodeData"/>
+      <enum value="2" name="NodeTypeData"/>
+    </field>
+    <field name="value" type="string"/>
+  </data-type>
+</interface>

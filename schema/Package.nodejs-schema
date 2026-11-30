@@ -1,13 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
-	    xmlns:node="http://jarney.github.io/nodejs/schema"
-	    xmlns:codegen="http://jarney.github.io/nodejs/comment"
-	   targetNamespace="http://jarney.github.io/nodejs/schema"
-	   elementFormDefault="qualified"
-	   attributeFormDefault="unqualified">
-  <xsd:complexType name="Package">
-    <xsd:attribute name="id"/>
-    <xsd:attribute name="description"/>
-    <xsd:attribute name="version"/>
-  </xsd:complexType>
-</xsd:schema>
+<interface xmlns="http://jarney.github.io/nodejs/schema">
+
+  <data-type name="Package">
+    <field name="id" type="string"/>
+    <field name="description" type="string"/>
+    <field name="version" type="string"/>
+  </data-type>
+
+</interface>

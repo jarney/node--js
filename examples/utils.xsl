@@ -1,7 +1,6 @@
 <xsl:stylesheet version="1.0"
 	    xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
 	    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
-	    xmlns:codegen="http://jarney.github.io/nodejs/comment"
 	    xmlns:int="http://jarney.github.io/nodejs/schema">
 
  <xsl:template name="substring-before">
