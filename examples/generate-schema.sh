@@ -38,10 +38,10 @@ SCHEMA_OBJECTS="
 #done
 
 # Generate C++ header and class files.
-cp ${SCHEMA_DIRECTORY}/org.ensor.nodejs.xsd ${XSD_DIRECTORY}
 mkdir -p ${C_INCLUDE_DIRECTORY}
 mkdir -p ${C_SOURCE_DIRECTORY}
 mkdir -p ${XSD_DIRECTORY}
+cp ${SCHEMA_DIRECTORY}/org.ensor.nodejs.xsd ${XSD_DIRECTORY}
 for schema_object in ${SCHEMA_OBJECTS} ; do
     echo ${C_INCLUDE_DIRECTORY}/${schema_object}.hpp
 

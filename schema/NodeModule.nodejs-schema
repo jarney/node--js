@@ -9,8 +9,8 @@
   <import name="MetadataWithNamespace"/>
   
   <data-type name="NodeModule">
-      <field name="package" type="Package"/>
-      <field name="scope" type="Scope"/>
+      <field name="package" type="Package" required="true"/>
+      <field name="scope" type="Scope" required="false"/>
       <field name="data-types" type="list">
 	<value type="DataType"/>
       </field>

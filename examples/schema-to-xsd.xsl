@@ -2,30 +2,28 @@
 <xsl:stylesheet version="1.0"
 	    xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
 	    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
-	    xmlns:codegen="http://jarney.github.io/nodejs/schema"
+	    xmlns:node="http://jarney.github.io/nodejs/schema"
 	    xmlns:targetNamespace="http://www.w3.org/2001/XMLSchema"
 	    >
   <xsl:output method="xml"
-	  indent="yes"
-	  />
-	  <!--
-	      encoding="ASCII"
-	  media-type="string"
-          xalan:indent-amount="4"
-	  -->
-<!--  <xsl:strip-space elements="*"/>-->
-
+	      encoding="UTF-8"
+	      media-type="string"
+	      indent="yes"
+	      />
+  
   <xsl:template match="/">
-
     <xsl:element name="xsd:schema">
-	  <xsl:attribute name="elementFormDefault">
+      <xsl:attribute name="elementFormDefault">
 	<xsl:value-of select="'qualified'"/>
       </xsl:attribute>
       <xsl:attribute name="attributeFormDefault">
 	<xsl:value-of select="'unqualified'"/>
       </xsl:attribute>
+      <xsl:attribute name="targetNamespace">
+	<xsl:value-of select="'http://jarney.github.io/nodejs/schema'"/>
+      </xsl:attribute>
     
-      <xsl:for-each select="codegen:interface/codegen:import">
+      <xsl:for-each select="node:interface/node:import">
 	<xsl:element name="xsd:include">
 	  <xsl:attribute name="schemaLocation">
 	    <xsl:value-of select="@name"/><xsl:text>.xsd</xsl:text>
@@ -33,29 +31,52 @@
 	</xsl:element>
       </xsl:for-each>
 
-      <xsl:for-each select="codegen:interface/codegen:data-type">
+      <xsl:for-each select="node:interface/node:data-type">
 	<xsl:element name="xsd:complexType">
 	  <xsl:attribute name="name">
 	    <xsl:value-of select="@name"/>
 	  </xsl:attribute>
 	  
 	  <xsl:element name="xsd:all">
-	    <xsl:for-each select="codegen:field">
+	    <xsl:for-each select="node:field">
 	      <xsl:choose>
 		<xsl:when test="@type='list'">
 		  <xsl:element name="xsd:element">
 		    <xsl:attribute name="name">
 		      <xsl:value-of select="@name"/>
 		    </xsl:attribute>
-		    <xsl:attribute name="type">
-		      <xsl:value-of select="codegen:value/@type"/>
+		    <xsl:attribute name="minOccurs">0</xsl:attribute>
+		    <xsl:attribute name="maxOccurs">1</xsl:attribute>
+		    <xsl:attribute name="type" namespace="http://jarney.github.io/nodejs/schema">
+		      <xsl:value-of select="node:value/@type"/>
 		    </xsl:attribute>
 		  </xsl:element>
 		</xsl:when>
+		<xsl:when test="@type='string' or @type='enum' or @type='integer'"></xsl:when>
+		<xsl:otherwise>
+		  <xsl:element name="xsd:element">
+		    <xsl:attribute name="name">
+		      <xsl:value-of select="@name"/>
+		    </xsl:attribute>
+		    <xsl:choose>
+		      <xsl:when test="@required = 'true'">
+			<xsl:attribute name="minOccurs">1</xsl:attribute>
+			<xsl:attribute name="maxOccurs">1</xsl:attribute>
+		      </xsl:when>
+		      <xsl:otherwise>
+			<xsl:attribute name="minOccurs">0</xsl:attribute>
+			<xsl:attribute name="maxOccurs">1</xsl:attribute>
+		      </xsl:otherwise>
+		    </xsl:choose>
+		    <xsl:attribute name="type" namespace="http://jarney.github.io/nodejs/schema">
+		      <xsl:value-of select="@type"/>
+		    </xsl:attribute>
+		  </xsl:element>
+                </xsl:otherwise>
 	      </xsl:choose>
 	    </xsl:for-each>
 	  </xsl:element>
-	  <xsl:for-each select="codegen:field">
+	  <xsl:for-each select="node:field">
 	    <xsl:choose>
 	      <xsl:when test="@type='string' or @type='enum' or @type='integer'">
 		<xsl:element name="xsd:attribute">
