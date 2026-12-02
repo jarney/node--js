@@ -131,6 +131,10 @@ add_custom_command(
         ${CMAKE_CURRENT_SOURCE_DIR}/schema-to-hpp.xsl
         ${CMAKE_CURRENT_SOURCE_DIR}/schema-to-cpp.xsl
         ${CMAKE_CURRENT_SOURCE_DIR}/schema-to-xsd.xsl
+	${CMAKE_CURRENT_SOURCE_DIR}/lang-c.xsl
+	${CMAKE_CURRENT_SOURCE_DIR}/utils.xsl
+	${CMAKE_CURRENT_SOURCE_DIR}/codegen.xsl
+	${CMAKE_CURRENT_SOURCE_DIR}/generate-schema.sh
   VERBATIM
     )
 

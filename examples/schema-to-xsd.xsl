@@ -4,20 +4,21 @@
 	    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
 	    xmlns:codegen="http://jarney.github.io/nodejs/schema"
 	    xmlns:targetNamespace="http://www.w3.org/2001/XMLSchema"
-	    xmlns:xalan="http://xml.apache.org/xslt"
 	    >
   <xsl:output method="xml"
 	  indent="yes"
-	  encoding="ASCII"
+	  />
+	  <!--
+	      encoding="ASCII"
 	  media-type="string"
           xalan:indent-amount="4"
-	  />
-  <xsl:strip-space elements="*"/>
+	  -->
+<!--  <xsl:strip-space elements="*"/>-->
 
   <xsl:template match="/">
 
     <xsl:element name="xsd:schema">
-      <xsl:attribute name="elementFormDefault">
+	  <xsl:attribute name="elementFormDefault">
 	<xsl:value-of select="'qualified'"/>
       </xsl:attribute>
       <xsl:attribute name="attributeFormDefault">
@@ -26,11 +27,10 @@
     
       <xsl:for-each select="codegen:interface/codegen:import">
 	<xsl:element name="xsd:include">
-	  <xsl:attribute name="name">
-	    <xsl:value-of select="@name"/>
+	  <xsl:attribute name="schemaLocation">
+	    <xsl:value-of select="@name"/><xsl:text>.xsd</xsl:text>
 	  </xsl:attribute>
 	</xsl:element>
-	<xsl:text>&#xa;</xsl:text>
       </xsl:for-each>
 
       <xsl:for-each select="codegen:interface/codegen:data-type">
@@ -59,7 +59,7 @@
 	    <xsl:choose>
 	      <xsl:when test="@type='string' or @type='enum' or @type='integer'">
 		<xsl:element name="xsd:attribute">
-		  <xsl:attribute name="xsd:attribute">
+		  <xsl:attribute name="name">
 		    <xsl:value-of select="@name"/>
 		  </xsl:attribute>
 		</xsl:element>
@@ -68,7 +68,6 @@
 	  </xsl:for-each>
 	</xsl:element>
       </xsl:for-each>
-      
 <!--
 -  <xsd:complexType name="DataType">
 -    <xsd:all>

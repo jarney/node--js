@@ -31,7 +31,6 @@ SCHEMA_OBJECTS="
 "
 
 # Generate clean XSD for validation purposes.
-#mkdir -p ${XSD_DIRECTORY}
 #for schema_object in ${SCHEMA_OBJECTS} ; do
 #    xsltproc ${STYLESHEET_DIRECTORY}/schema-to-xsd.xsl \
 #	     ${SCHEMA_DIRECTORY}/${schema_object}.nodejs-schema \
@@ -39,16 +38,22 @@ SCHEMA_OBJECTS="
 #done
 
 # Generate C++ header and class files.
+cp ${SCHEMA_DIRECTORY}/org.ensor.nodejs.xsd ${XSD_DIRECTORY}
 mkdir -p ${C_INCLUDE_DIRECTORY}
 mkdir -p ${C_SOURCE_DIRECTORY}
+mkdir -p ${XSD_DIRECTORY}
 for schema_object in ${SCHEMA_OBJECTS} ; do
     echo ${C_INCLUDE_DIRECTORY}/${schema_object}.hpp
-    
-    xsltproc --stringparam type "hpp" ${STYLESHEET_DIRECTORY}/t.xsl \
+
+    xsltproc ${STYLESHEET_DIRECTORY}/schema-to-xsd.xsl \
+	     ${SCHEMA_DIRECTORY}/${schema_object}.nodejs-schema \
+	     >${XSD_DIRECTORY}/${schema_object}.xsd
+
+    xsltproc --stringparam type "hpp" ${STYLESHEET_DIRECTORY}/codegen.xsl \
 	     ${SCHEMA_DIRECTORY}/${schema_object}.nodejs-schema \
 	     >${C_INCLUDE_DIRECTORY}/${schema_object}.hpp
     
-    xsltproc --stringparam type "cpp" ${STYLESHEET_DIRECTORY}/t.xsl \
+    xsltproc --stringparam type "cpp" ${STYLESHEET_DIRECTORY}/codegen.xsl \
 	     ${SCHEMA_DIRECTORY}/${schema_object}.nodejs-schema \
 	     >${C_SOURCE_DIRECTORY}/${schema_object}.cpp
 done
