@@ -76,6 +76,18 @@
       </xsl:otherwise>
     </xsl:choose>
   </xsl:template>
+
+  <xsl:template name="name-remove-plural">
+    <xsl:param name="var"/>
+    <xsl:choose>
+      <xsl:when test="contains($var, 's')">
+	<xsl:value-of select="substring-before($var, 's')"/>
+      </xsl:when>
+      <xsl:otherwise>
+	<xsl:value-of select="$var"/>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:template>
   
   <xsl:template name="firstLower">
     <xsl:param name="var"/>

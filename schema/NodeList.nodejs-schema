@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<interface xmlns="http://jarney.github.io/nodejs/schema">
+   <import name="Node"/>
+   <list name="NodeList" elementName="data" type="Node"/>
+</interface>

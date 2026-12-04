@@ -1,19 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface xmlns="http://jarney.github.io/nodejs/schema">
 
-  <import name="Port"/>
-  <import name="MetadataWithoutNamespace"/>
-  <import name="MetadataWithNamespace"/>
-  
+  <import name="PortList"/>
+  <import name="NameValuePairList"/>
+  <import name="Metadata"/>
+
   <data-type name="Node">
-    <field name="inputs" type="list">
-      <value type="Port"/>
-    </field>
-    <field name="outputs" type="list">
-      <value type="Port"/>
-    </field>
-    <field name="data" type="MetadataWithoutNamespace"/>
-    <field name="metadata" type="MetadataWithNamespace"/>
+    <field name="inputs" type="PortList"/>
+    <field name="outputs" type="PortList"/>
+    <field name="data" type="NameValuePairList"/>
+    <field name="metadata" type="Metadata"/>
     <field name="id" type="string"/>
     <field name="type" type="string"/>
   </data-type>

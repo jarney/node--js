@@ -9,16 +9,15 @@
   <xsl:include href="lang-c.xsl"/>
   <xsl:include href="lang-python.xsl"/>
   
+  <xsl:param name="type" select="'cpp'"/>
+
   <xsl:output method="text"
 	  indent="yes"
 	  encoding="UTF-8"
 	  media-type="string"
 	  />
 
-  <xsl:param name="type" select="'cpp'"/>
-  
   <xsl:template match="/">
-    
     <xsl:choose>
       <!-- Generate a C/C++ class -->
       <xsl:when test="$type = 'cpp'">

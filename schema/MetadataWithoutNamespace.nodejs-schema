@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface xmlns="http://jarney.github.io/nodejs/schema">
   <import name="NameValuePair"/>
-
   <data-type name="MetadataWithoutNamespace">
-    <field name="value" type="list">
-      <value type="NameValuePair"/>
-    </field>
+    <field name="value" type="NameValuePairList"/>
   </data-type>
 </interface>

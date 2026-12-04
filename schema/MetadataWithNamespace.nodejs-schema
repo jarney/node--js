@@ -1,12 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface xmlns="http://jarney.github.io/nodejs/schema">
 
-  <import name="NameValuePair"/>
+  <import name="NameValuePairList"/>
   
   <data-type name="MetadataWithNamespace">
     <field name="namespace" type="string"/>
-    <field name="values" type="list">
-      <value type="NameValuePair"/>
-    </field>
+    <field name="values" type="NameValuePairList"/>
   </data-type>
 </interface>

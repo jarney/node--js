@@ -14,28 +14,32 @@ C_SOURCE_DIRECTORY=$5
 
 SCHEMA_OBJECTS="
     DataType
+    DataTypeList
     MetadataWithNamespace
     MetadataWithoutNamespace
     NameValuePair
+    NameValuePairList
     NodeModule
     Package
     Scope
     Import
+    ImportList
+    Metadata
     NodeType
+    NodeTypeList
     Graph
+    GraphList
     Node
+    NodeList
     Edge
+    EdgeList
     Port
+    PortList
     GraphArgument
+    GraphArgumentList
     GraphResult
+    GraphResultList
 "
-
-# Generate clean XSD for validation purposes.
-#for schema_object in ${SCHEMA_OBJECTS} ; do
-#    xsltproc ${STYLESHEET_DIRECTORY}/schema-to-xsd.xsl \
-#	     ${SCHEMA_DIRECTORY}/${schema_object}.nodejs-schema \
-#	     >${XSD_DIRECTORY}/${schema_object}.xsd
-#done
 
 # Generate C++ header and class files.
 mkdir -p ${C_INCLUDE_DIRECTORY}
@@ -45,15 +49,15 @@ cp ${SCHEMA_DIRECTORY}/org.ensor.nodejs.xsd ${XSD_DIRECTORY}
 for schema_object in ${SCHEMA_OBJECTS} ; do
     echo ${C_INCLUDE_DIRECTORY}/${schema_object}.hpp
 
-    xsltproc ${STYLESHEET_DIRECTORY}/schema-to-xsd.xsl \
+    xsltproc ${STYLESHEET_DIRECTORY}/generate-xsd.xsl \
 	     ${SCHEMA_DIRECTORY}/${schema_object}.nodejs-schema \
-	     >${XSD_DIRECTORY}/${schema_object}.xsd
+	     | sed 's/xmlns__node/xmlns:node/g' >${XSD_DIRECTORY}/${schema_object}.xsd
 
-    xsltproc --stringparam type "hpp" ${STYLESHEET_DIRECTORY}/codegen.xsl \
+    xsltproc --stringparam type "hpp" ${STYLESHEET_DIRECTORY}/generate-code.xsl \
 	     ${SCHEMA_DIRECTORY}/${schema_object}.nodejs-schema \
 	     >${C_INCLUDE_DIRECTORY}/${schema_object}.hpp
     
-    xsltproc --stringparam type "cpp" ${STYLESHEET_DIRECTORY}/codegen.xsl \
+    xsltproc --stringparam type "cpp" ${STYLESHEET_DIRECTORY}/generate-code.xsl \
 	     ${SCHEMA_DIRECTORY}/${schema_object}.nodejs-schema \
 	     >${C_SOURCE_DIRECTORY}/${schema_object}.cpp
 done

@@ -1,17 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface xmlns="http://jarney.github.io/nodejs/schema">
-  <import name="Node"/>
-  <import name="Edge"/>
-  <import name="MetadataWithNamespace"/>
+
+  <import name="NodeList"/>
+  <import name="EdgeList"/>
+  <import name="Metadata"/>
   
   <data-type name="Graph">
-    <field name="nodes" type="list">
-      <value type="Node"/>
-    </field>
-    <field name="edges" type="list">
-      <value type="Edge"/>
-    </field>
-    <field name="metadata" type="MetadataWithNamespace"/>
-    <field name="id" type="string"/>
+    <field name="nodes" type="NodeList"/>
+    <field name="edges" type="EdgeList"/>
+    <field name="metadata" type="Metadata"/>
   </data-type>
 </interface>

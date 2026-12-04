@@ -1,27 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface xmlns="http://jarney.github.io/nodejs/schema">
 
-  <import name="Port"/>
-  <import name="GraphArgument"/>
-  <import name="GraphResult"/>
+  <import name="PortList"/>
+  <import name="GraphArgumentList"/>
+  <import name="GraphResultList"/>
   <import name="MetadataWithNamespace"/>
   <import name="MetadataWithoutNamespace"/>
-  
+
   <data-type name="NodeType">
 
-    <field name="inputs" type="list">
-      <value type="Port"/>
-    </field>
-    <field name="outputs" type="list">
-      <value type="Port"/>
-    </field>
+    <field name="inputs" type="PortList"/>
+    <field name="outputs" type="PortList"/>
     <field name="metadata" type="MetadataWithNamespace"/>
-    <field name="graph-arguments" type="list">
-      <value type="GraphArgument"/>
-    </field>
-    <field name="graph-results" type="list">
-      <value type="GraphResult"/>
-    </field>
+    <field name="graph-arguments" type="GraphArgumentList"/>
+    <field name="graph-results" type="GraphResultList"/>
     <field name="data" type="MetadataWithoutNamespace"/>
 
     <field name="id" type="string"/>

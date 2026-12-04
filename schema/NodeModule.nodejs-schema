@@ -3,23 +3,17 @@
 
   <import name="Package"/>
   <import name="Scope"/>
-  <import name="DataType"/>
-  <import name="NodeType"/>
-  <import name="Graph"/>
-  <import name="MetadataWithNamespace"/>
+  <import name="DataTypeList"/>
+  <import name="NodeTypeList"/>
+  <import name="GraphList"/>
+  <import name="Metadata"/>
   
   <data-type name="NodeModule">
       <field name="package" type="Package" required="true"/>
       <field name="scope" type="Scope" required="false"/>
-      <field name="data-types" type="list">
-	<value type="DataType"/>
-      </field>
-      <field name="node-types" type="list">
-	<value type="NodeType"/>
-      </field>
-      <field name="graphs" type="list">
-	<value type="Graph"/>
-      </field>
-      <field name="metadata" type="MetadataWithNamespace"/>
+      <field name="data-types" type="DataTypeList"/>
+      <field name="node-types" type="NodeTypeList"/>
+      <field name="graphs" type="GraphList"/>
+      <field name="metadata" type="Metadata"/>
   </data-type>
 </interface>

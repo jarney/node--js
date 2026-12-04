@@ -1,17 +1,14 @@
 <?xml version="1.0"?>
 <interface xmlns="http://jarney.github.io/nodejs/schema">
   
-  <import name="MetadataWithNamespace"/>
+  <import name="Metadata"/>
 
   <data-type name="DataType">
     <comment>
     </comment>
     <field name="id" type="string"/>
     <field name="name" type="string"/>
-    <field name="metadata" type="list">
-      <value type="MetadataWithNamespace"/>
-    </field>
+    <field name="metadata" type="Metadata"/>
   </data-type>
 
 </interface>
-
